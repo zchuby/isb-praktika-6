@@ -4,3 +4,4 @@ rm -rf out
 mkdir -p out
 javac -encoding UTF-8 -d out $(find src -name "*.java")
 java -cp out ru.edu.pr03.SelfCheck
+java -cp out ru.edu.pr03.OwnChecks

@@ -1,0 +1,14 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.5, ranksep=0.5];
+node [shape=record, style="filled", fontname="Times New Roman", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+r [label="{ApprovalRoute||STANDARD\lFAST_TRACK\lFINANCE_REVIEW\lDIRECTOR_REVIEW\lSECURITY_REVIEW\l}", fillcolor="#F7FBFF", color="#2F5597"];
+a [label="{ApprovalRouter|+ FINANCE_LIMIT long = 625 000\l|+ route(long,boolean,RiskLevel,boolean) ApprovalRoute\l+ route(String) ApprovalRoute\l+ report(String) String\l+ main(String[])\l- needsSecurityReview(boolean) boolean\l- needsDirectorReview(RiskLevel) boolean\l- needsFinanceReview(long) boolean\l- isFastTrack(long,boolean) boolean\l- splitLine(String) String[]\l- parseAmount(String) long\l- parseFlag(String,String) boolean\l- parseRisk(String) RiskLevel\l}", fillcolor="#F7FBFF", color="#2F5597"];
+risk [label="{RiskLevel||LOW\lMEDIUM\lHIGH\l}", fillcolor="#F7FBFF", color="#2F5597"];
+s [label="{SelfCheck||+ main(String[])\l}", fillcolor="#F7FBFF", color="#2F5597"];
+o [label="{OwnChecks||+ main(String[])\l- checkRoutes(ApprovalRouter,String,String[][]) int\l- checkErrors(ApprovalRouter,String,String[][]) int\l}", fillcolor="#F7FBFF", color="#2F5597"];
+a -> r [label="возвращает",style=dashed,arrowhead=open];
+a -> risk [label="использует",style=dashed,arrowhead=open];
+s -> a [label="проверяет",style=dashed,arrowhead=open];
+o -> a [label="проверяет",style=dashed,arrowhead=open];
+}
